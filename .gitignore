@@ -1,5 +1,4 @@
-# Generated at build time — not committed
-schema.sql
+# Runtime seed artifacts are committed intentionally.
 
 # Local env overrides
 .env

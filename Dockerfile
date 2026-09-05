@@ -82,6 +82,11 @@ COPY --from=builder /usr/local/etc/php/conf.d/     /usr/local/etc/php/conf.d/
 
 COPY --from=builder /app /var/www/html
 
+# Apply filesystem changes produced by a successful Vtiger browser installation.
+COPY artifacts/vtiger-installed-overlay.tar.gz /tmp/vtiger-installed-overlay.tar.gz
+RUN tar -xzf /tmp/vtiger-installed-overlay.tar.gz -C /var/www/html \
+    && rm /tmp/vtiger-installed-overlay.tar.gz
+
 COPY init-scripts/entrypoint.sh  /opt/vtiger/entrypoint.sh
 COPY config/config.inc.php.tpl   /opt/vtiger/config.inc.php.tpl
 RUN chmod +x /opt/vtiger/entrypoint.sh
