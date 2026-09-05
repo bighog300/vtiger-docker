@@ -87,6 +87,9 @@ COPY artifacts/vtiger-installed-overlay.tar.gz /tmp/vtiger-installed-overlay.tar
 RUN tar -xzf /tmp/vtiger-installed-overlay.tar.gz -C /var/www/html \
     && rm /tmp/vtiger-installed-overlay.tar.gz
 
+# Apply maintained runtime fixes after the installed filesystem overlay.
+COPY runtime-overrides/layouts/ /var/www/html/layouts/
+
 COPY init-scripts/entrypoint.sh  /opt/vtiger/entrypoint.sh
 COPY config/config.inc.php.tpl   /opt/vtiger/config.inc.php.tpl
 RUN chmod +x /opt/vtiger/entrypoint.sh
